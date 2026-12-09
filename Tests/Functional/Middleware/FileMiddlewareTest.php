@@ -176,4 +176,15 @@ class FileMiddlewareTest extends FunctionalTestCase
         self::assertNotSame(200, $response->getStatusCode());
         self::assertStringNotContainsString('executed', (string)$response->getBody());
     }
+
+    #[Test]
+    public function htaccessFilesAreNeverServed(): void
+    {
+        $this->createFile('sub/.htaccess', [], 'Require all denied');
+
+        $response = $this->request('/fileadmin/sub/.htaccess');
+
+        self::assertNotSame(200, $response->getStatusCode());
+        self::assertStringNotContainsString('Require all denied', (string)$response->getBody());
+    }
 }

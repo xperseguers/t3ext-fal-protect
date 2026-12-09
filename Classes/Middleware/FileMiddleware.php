@@ -239,11 +239,16 @@ class FileMiddleware implements MiddlewareInterface, LoggerAwareInterface
             $fileDenyPattern = '\\.(php[3-8]?|phpsh|phtml|pht|phar|shtml|cgi)(\\..*)?$|\\.pl$|^\\.htaccess$';
         }
 
-        $pattern = '/[[:cntrl:]]/';
-        if ($target !== '' && $fileDenyPattern !== '') {
-            $pattern = '/(?:[[:cntrl:]]|' . $fileDenyPattern . ')/iu';
+        if (preg_match('/[[:cntrl:]]/', $target) !== 0) {
+            return false;
         }
-        return preg_match($pattern, $target) === 0;
+        // Like core, the deny pattern applies to the name of the file and not to its whole path,
+        // otherwise anchored rules such as "^\.htaccess$" could never match
+        if ($target !== '' && $fileDenyPattern !== ''
+            && preg_match('/(?:' . $fileDenyPattern . ')/iu', basename($target)) !== 0) {
+            return false;
+        }
+        return true;
     }
 
     /**
