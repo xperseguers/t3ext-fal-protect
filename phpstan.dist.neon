@@ -1,0 +1,19 @@
+includes:
+    # Baseline of pre-existing errors: new code must be clean, the backlog
+    # can be burned down over time. Regenerate with:
+    #   composer stan -- --generate-baseline phpstan-baseline.neon
+    - phpstan-baseline.neon
+
+parameters:
+    phpVersion: 80200
+    level: 5
+    bootstrapFiles:
+        - Build/phpstan-bootstrap.php
+    paths:
+        - Classes/
+    excludePaths:
+        # Code specific to older TYPO3 versions cannot be analysed against the latest one
+        - Classes/Stream/LegacyFileStream.php
+    treatPhpDocTypesAsCertain: false
+    # Some baseline entries only exist for a given TYPO3 version of the CI matrix
+    reportUnmatchedIgnoredErrors: false

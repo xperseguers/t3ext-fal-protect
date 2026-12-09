@@ -1,0 +1,67 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method TYPO3\\CMS\\Core\\Database\\Connection\:\:lastInsertId\(\) invoked with 1 parameter, 0 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: Classes/Domain/Repository/FolderRepository.php
+
+		-
+			message: '#^Parameter \#2 \$target of method Causal\\FalProtect\\Domain\\Repository\\FolderRepository\:\:copyRestrictions\(\) expects TYPO3\\CMS\\Core\\Resource\\Folder, TYPO3\\CMS\\Core\\Resource\\FolderInterface\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: Classes/EventListener/CoreResourceStorageEventListener.php
+
+		-
+			message: '#^Parameter \#2 \$target of method Causal\\FalProtect\\Domain\\Repository\\FolderRepository\:\:moveRestrictions\(\) expects TYPO3\\CMS\\Core\\Resource\\Folder, TYPO3\\CMS\\Core\\Resource\\FolderInterface\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: Classes/EventListener/CoreResourceStorageEventListener.php
+
+		-
+			message: '#^Parameter \#2 \$target of method Causal\\FalProtect\\EventListener\\CoreResourceStorageEventListener\:\:copyRestrictionsFromSubfolders\(\) expects TYPO3\\CMS\\Core\\Resource\\Folder, TYPO3\\CMS\\Core\\Resource\\FolderInterface\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: Classes/EventListener/CoreResourceStorageEventListener.php
+
+		-
+			message: '#^Parameter \#2 \$target of method Causal\\FalProtect\\EventListener\\CoreResourceStorageEventListener\:\:moveRestrictionsFromSubfolders\(\) expects TYPO3\\CMS\\Core\\Resource\\Folder, TYPO3\\CMS\\Core\\Resource\\FolderInterface\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: Classes/EventListener/CoreResourceStorageEventListener.php
+
+		-
+			message: '#^Access to property \$user on an unknown class TYPO3\\CMS\\Backend\\FrontendBackendUserAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Middleware/FileMiddleware.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Resource\\FileInterface\:\:getUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Middleware/FileMiddleware.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Resource\\ResourceFactory\:\:getFileObjectByStorageAndIdentifier\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Middleware/FileMiddleware.php
+
+		-
+			message: '#^Call to method getFileMountRecords\(\) on an unknown class TYPO3\\CMS\\Backend\\FrontendBackendUserAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Middleware/FileMiddleware.php
+
+		-
+			message: '#^Call to method isAdmin\(\) on an unknown class TYPO3\\CMS\\Backend\\FrontendBackendUserAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Middleware/FileMiddleware.php
+
+		-
+			message: '#^Class TYPO3\\CMS\\Backend\\FrontendBackendUserAuthentication not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Middleware/FileMiddleware.php
