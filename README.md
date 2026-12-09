@@ -1,5 +1,10 @@
 # FAL Protect
 
+[![CI](https://github.com/xperseguers/t3ext-fal-protect/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xperseguers/t3ext-fal-protect/actions/workflows/ci.yml)
+[![Latest Stable Version](https://poser.pugx.org/causal/fal-protect/v/stable)](https://extensions.typo3.org/extension/fal_protect/)
+![GitHub license](https://img.shields.io/github/license/xperseguers/t3ext-fal-protect.svg?style=flat-square&label=License)
+[![Total Downloads](https://poser.pugx.org/causal/fal-protect/d/total)](https://packagist.org/packages/causal/fal-protect)
+
 This extension protects everything within `/fileadmin/` or other relative storages based on associated folder and file
 restrictions (visibility,  user groups and dates of publication):
 
