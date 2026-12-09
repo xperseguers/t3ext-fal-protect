@@ -51,6 +51,17 @@ directories, which would otherwise never let the request reach TYPO3:
 Should a request for a file within a recycler or temporary folder reach TYPO3
 nonetheless, the extension refuses it as well.
 
+.. note::
+   **TYPO3 within a subdirectory of the document root** (e.g.,
+   :file:`https://example.com/abc/fileadmin/test.pdf`): keep the rules above
+   unchanged in the :file:`.htaccess` located in that subdirectory. Within a
+   per-directory :file:`.htaccess`, Apache strips the directory prefix before
+   matching a ``RewriteRule`` pattern, hence ``^fileadmin/`` is correct (and
+   ``^abc/fileadmin/`` would never match). The extension takes care of removing
+   the subdirectory from the requested path before looking up the file. Make
+   sure that the base of your site configuration matches the URL (e.g.,
+   ``https://example.com/abc/``).
+
 
 .. _admin-manual-nginx:
 
