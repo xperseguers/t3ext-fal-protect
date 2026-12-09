@@ -58,7 +58,7 @@ class FileMiddleware implements MiddlewareInterface, LoggerAwareInterface
         $typo3Version = (new Typo3Version())->getMajorVersion();
 
         // Respect encoded file names like "sonderzeichenäöü.png" with configurations like [SYS][systemLocale] = "de_DE.UTF8" && [SYS][UTF8filesystem] = "true"
-        $target = urldecode($request->getUri()->getPath());
+        $target = $this->getTarget($request);
 
         $file = null;
         // Filter out what is obviously the root page or an non-authorized file name
@@ -249,6 +249,29 @@ class FileMiddleware implements MiddlewareInterface, LoggerAwareInterface
             return false;
         }
         return true;
+    }
+
+    /**
+     * Returns the requested path, relative to the TYPO3 root (and not to the web server's document root).
+     *
+     * If TYPO3 is installed within a subdirectory of the document root, e.g., "/abc/", then the
+     * requested path "/abc/fileadmin/test.pdf" is mapped to the FAL identifier "/fileadmin/test.pdf".
+     */
+    protected function getTarget(ServerRequestInterface $request): string
+    {
+        $target = urldecode($request->getUri()->getPath());
+
+        $sitePath = $request->getAttribute('normalizedParams')?->getSitePath() ?? '/';
+        if ($sitePath !== '/') {
+            if ($target === rtrim($sitePath, '/')) {
+                return '/';
+            }
+            if (str_starts_with($target, $sitePath)) {
+                $target = '/' . substr($target, strlen($sitePath));
+            }
+        }
+
+        return $target;
     }
 
     /**
