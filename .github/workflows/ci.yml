@@ -126,6 +126,11 @@ jobs:
       - name: Run unit tests
         run: |
           vendor/bin/phpunit -c Tests/phpunit.xml.dist
+      - name: Run functional tests
+        run: |
+          vendor/bin/phpunit -c Tests/phpunit-functional.xml.dist
+        env:
+          typo3DatabaseDriver: pdo_sqlite
 
   psr-4:
     name: Verify PSR-4 namespace correctness

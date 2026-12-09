@@ -1,0 +1,12 @@
+rootPageId: 1
+base: 'https://example.com/'
+languages:
+  -
+    title: English
+    enabled: true
+    languageId: 0
+    base: /
+    locale: en_US.UTF-8
+    navigationTitle: English
+    hreflang: en-US
+    direction: ltr
