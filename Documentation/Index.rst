@@ -26,7 +26,7 @@ FAL Protect
    FAL, files, directories, secure, security, protection
 
 :Copyright:
-   2020-2026
+   2020-2027
 
 :Author:
    Xavier Perseguers
